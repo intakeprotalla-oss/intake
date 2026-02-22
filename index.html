@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ameriwest Intake</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial;
+      background:#0b0c10;
+      color:#f2f4f8;
+      padding:22px;
+    }
+    .card{
+      width:min(760px,100%);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:26px;
+      background:rgba(255,255,255,.04);
+    }
+    h1{
+      margin:0 0 14px;
+      font-size:26px;
+      line-height:1.25;
+    }
+    p{
+      opacity:.75;
+      margin-bottom:20px;
+      line-height:1.55;
+    }
+    .grid{
+      display:grid;
+      gap:14px;
+    }
+    .btn{
+      border:1px solid rgba(255,255,255,.18);
+      background:#f2f4f8;
+      color:#0b0c10;
+      padding:16px;
+      border-radius:14px;
+      font-weight:800;
+      font-size:16px;
+      cursor:pointer;
+      text-align:left;
+    }
+    .btn small{
+      display:block;
+      font-weight:500;
+      font-size:13px;
+      opacity:.65;
+      margin-top:6px;
+    }
+    .footer{
+      font-size:12px;
+      opacity:.5;
+      margin-top:16px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>Choose what you need help with<br/>選擇你需要處理的類型</h1>
+
+    <p>
+      Confidential preliminary review. No credit check. No SSN.<br/>
+      保密初步評估。不查信用。不收 SSN。
+    </p>
+
+    <div class="grid">
+      <button class="btn" onclick="go('debt')">
+        Debt Relief｜債務減免
+        <small>Credit cards / personal loans / collections / lawsuit</small>
+      </button>
+
+      <button class="btn" onclick="go('car')">
+        Car Accident｜車禍理賠
+        <small>Injury / police report / insurance contact / urgent deadlines</small>
+      </button>
+    </div>
+
+    <div class="footer">
+      If your case is urgent, submit immediately.<br/>
+      如涉及法律期限或催收壓力，請立即提交。
+    </div>
+  </main>
+
+  <script>
+    const WEBAPP_URL = "https://script.google.com/a/macros/ameriwestlaw.com/s/AKfycbwyzrSkSO62bCtVzFQKf6pvOkcPbhgrfkM77Uu9HPhIC8iNLpylg5CRDIcd4oQYcDMO/exec";
+
+    const src = new URLSearchParams(location.search).get("src") || "ig";
+
+    function go(type){
+      const url = new URL(WEBAPP_URL);
+      url.searchParams.set("case", type);  // 你 GAS 即使未用都無影響
+      url.searchParams.set("src", src);
+      location.href = url.toString();
+    }
+  </script>
+</body>
+</html>
